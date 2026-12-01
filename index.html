@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K R Vamsi — Specialist Programmer &amp; Full-Stack / GenAI Developer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 18% 15%, rgba(14, 165, 233, 0.16), transparent 45%),
+                  radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.14), transparent 42%);
+    }
+    .light-hero-glow {
+      background: radial-gradient(circle at 18% 15%, rgba(14, 165, 233, 0.10), transparent 45%),
+                  radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.08), transparent 42%);
+    }
+    @media print {
+      header, #mobile-menu, .no-print, #toast, #project-modal {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      section {
+        break-inside: avoid;
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-sky-500/20 selection:text-sky-400 transition-colors duration-200">
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">KV</span>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">K R Vamsi</div>
+          <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block">Specialist Programmer</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+        <a href="#experience" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Experience</a>
+        <a href="#skills" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Skills</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Projects</a>
+        <a href="#certifications" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Certifications</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="print-btn" type="button" class="no-print hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Print or Save as PDF">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span>Print / PDF</span>
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="no-print p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="no-print md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#certifications" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Certifications</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 light-hero-glow dark:hero-glow">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Specialist Programmer @ Infosys</span>
+              <span class="text-slate-400 dark:text-slate-500">&bull;</span>
+              <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Bengaluru, Karnataka, India</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                K R Vamsi
+              </h1>
+              <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+                Software engineer specializing in <span class="font-semibold text-slate-900 dark:text-white">Java, Spring Boot Microservices, React.js</span>, and <span class="font-semibold text-slate-900 dark:text-white">Generative AI (LangChain &amp; LLMs)</span>, with a strong foundation in Data Structures, Algorithms, and Cloud architecture across AWS and GCP.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-sm transition-colors">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                <span>Explore Projects</span>
+              </a>
+              <button id="hero-copy-email" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium text-sm transition-colors">
+                <i data-lucide="copy" class="w-4 h-4 text-sky-500"></i>
+                <span>Copy Email</span>
+              </button>
+              <a href="https://www.linkedin.com/in/k-r-vamsi-b80300251/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium text-sm transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4 text-sky-500"></i>
+                <span>LinkedIn</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
+              </a>
+              <a href="https://github.com/Vamsikr2002" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium text-sm transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>GitHub</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Summary Card -->
+          <div class="lg:col-span-4">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-6 shadow-sm space-y-5">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-600 p-0.5 shrink-0">
+                  <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center text-white font-extrabold text-xl tracking-tight">
+                    KV
+                  </div>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-slate-900 dark:text-white">Problem Solving &amp; DSA</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">B.Tech Computer Science</div>
+                  <div class="text-xs font-mono text-sky-600 dark:text-sky-400 mt-1">Anthropic &amp; Google AI Certified</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-3">
+                  <div class="text-xl font-extrabold text-slate-900 dark:text-white">2+ yrs</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Infosys &amp; Industry</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-3">
+                  <div class="text-xl font-extrabold text-slate-900 dark:text-white">5</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Certifications</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-3">
+                  <div class="text-xl font-extrabold text-slate-900 dark:text-white">25</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Verified Skills</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-3">
+                  <div class="text-xl font-extrabold text-slate-900 dark:text-white">1,280+</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">LinkedIn Followers</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Career Trajectory</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Work Experience</h2>
+        </div>
+        <div id="experience-filters" class="no-print flex flex-wrap gap-2" role="group" aria-label="Filter experience by company"></div>
+      </div>
+
+      <div id="experience-list" class="space-y-5"></div>
+    </section>
+
+    <!-- Skills Matrix Section -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Technical Stack</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Skills &amp; Technologies</h2>
+        </div>
+        <div class="no-print relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="skill-search" type="text" placeholder="Search skills (e.g. Spring, LLM, AWS)..." class="w-full pl-10 pr-9 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+          <button id="clear-skill-search" type="button" aria-label="Clear skill search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="skill-category-tabs" class="no-print flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Filter skills by category"></div>
+      <div id="skills-count" class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-4"></div>
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Selected Work</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Featured Projects</h2>
+        </div>
+        <div id="project-filters" class="no-print flex flex-wrap gap-2" role="group" aria-label="Filter projects by category"></div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- Licenses & Certifications Section -->
+    <section id="certifications" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Verified Credentials</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Licenses &amp; Certifications</h2>
+        </div>
+        <div id="cert-filters" class="no-print flex flex-wrap gap-2" role="group" aria-label="Filter certifications by domain"></div>
+      </div>
+
+      <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Education & Leadership Section -->
+    <section id="education" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-4">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Academic Foundation</p>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Education</h2>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2020 &ndash; May 2024</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Kuppam Engineering College</h3>
+              <p class="text-sm font-medium text-sky-600 dark:text-sky-400 mt-0.5">Bachelor of Technology (B.Tech), Computer Science</p>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Focused on Computer Science and Engineering fundamentals, Data Structures &amp; Algorithms, full-stack software engineering, and machine learning.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Community &amp; Initiative</p>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Leadership &amp; Events</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                  <i data-lucide="cpu" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">24-Hour Hackathon Coordinator</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Led logistics, registrations, and execution for a 24-hour college hackathon with 200+ student participants.</p>
+              </div>
+              <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">May 2023 &bull; KEC</div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="w-9 h-9 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                  <i data-lucide="trophy" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Inter-Branch Chess Coordinator</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Organized and coordinated the campus-wide inter-branch chess tournament across departments.</p>
+              </div>
+              <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Nov &ndash; Dec 2023 &bull; KEC</div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Cricket Tournament Organizer</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Managed scheduling, team coordination, and event logistics for the inter-branch cricket tournament.</p>
+              </div>
+              <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Oct 2023 &bull; KEC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Get in Touch</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Let's Connect</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              Open to conversations on backend architecture, Spring Boot microservices, full-stack engineering, and Generative AI systems.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-white truncate">vamsireddykr7@gmail.com</div>
+                </div>
+              </div>
+              <button id="contact-copy-email" type="button" class="no-print shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <a href="https://www.linkedin.com/in/k-r-vamsi-b80300251/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500/50 p-4 transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="linkedin" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">LinkedIn</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-white truncate">linkedin.com/in/k-r-vamsi-b80300251</div>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </a>
+
+            <a href="https://github.com/Vamsikr2002" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500/50 p-4 transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-lg bg-slate-500/10 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">GitHub</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-white truncate">github.com/Vamsikr2002</div>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Message Draft Builder -->
+        <div class="lg:col-span-7 no-print">
+          <form id="contact-form" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Quick Email Composer</h3>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Opens your mail app</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Your Name</label>
+                <input id="sender-name" type="text" required placeholder="Alex Rivera" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+              </div>
+              <div>
+                <label for="sender-topic" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Topic</label>
+                <select id="sender-topic" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/50">
+                  <option value="Software Engineering Opportunity">Software Engineering Opportunity</option>
+                  <option value="Generative AI / Backend Collaboration">Generative AI / Backend Collaboration</option>
+                  <option value="Project Inquiry">Project Inquiry</option>
+                  <option value="General Networking">General Networking</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="sender-message" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Message</label>
+              <textarea id="sender-message" rows="4" required placeholder="Hi Vamsi, I saw your portfolio and would love to connect about..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/50"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Open Email Draft</span>
+              </button>
+              <button id="copy-draft-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm transition-colors">
+                <i data-lucide="clipboard-copy" class="w-4 h-4"></i>
+                <span>Copy Draft Text</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-950/60 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>&copy; 2026 K R Vamsi &bull; Bengaluru, Karnataka, India</div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.linkedin.com/in/k-r-vamsi-b80300251/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">LinkedIn Source</a>
+        <a href="https://github.com/Vamsikr2002" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">GitHub</a>
+        <a href="#top" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span id="modal-category" class="inline-block text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold"></span>
+          <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white mt-2"></h3>
+          <p id="modal-period" class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+        <p id="modal-summary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2.5">Key Highlights</h4>
+          <ul id="modal-highlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-200"></ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2.5">Technologies</h4>
+          <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>View Repository</span>
+        </a>
+        <button id="modal-done-btn" type="button" class="ml-auto px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium shadow-lg border border-slate-700 dark:border-slate-300">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    const EMAIL = 'vamsireddykr7@gmail.com';
+
+    const EXPERIENCE = [
+      {
+        id: 'infosys-ft',
+        company: 'Infosys',
+        role: 'Specialist Programmer',
+        type: 'Full-time',
+        dates: 'Mar 2025 – Present',
+        duration: '1 yr 9 mos',
+        location: 'Bengaluru, Karnataka, India · Hybrid',
+        accent: 'sky',
+        focus: 'Enterprise Java & Spring Boot microservices, React.js interfaces, cloud-native workflows on AWS & GCP, and Generative AI solutions using LangChain and LLMs.',
+        skills: ['Java', 'Spring Boot', 'Microservices', 'MySQL', 'PL/SQL', 'JPA', 'Generative AI', 'LangChain', 'Large Language Models (LLM)', 'Deep Learning', 'Amazon Web Services (AWS)', 'Google Cloud Platform (GCP)', 'React.js'],
+      },
+      {
+        id: 'infosys-app',
+        company: 'Infosys',
+        role: 'Specialist Programmer',
+        type: 'Apprenticeship',
+        dates: 'Nov 2024 – Feb 2025',
+        duration: '4 mos',
+        location: 'Mysore, Karnataka, India · On-site',
+        accent: 'indigo',
+        focus: 'Intensive full-stack and enterprise backend engineering with Java, Spring Boot, Spring Data, JPA, Microservices, TypeScript, and React.js.',
+        skills: ['Java', 'Spring Boot', 'Spring Data', 'Microservices', 'MySQL', 'PL/SQL', 'JPA', 'TypeScript', 'React.js'],
+      },
+      {
+        id: 'digital-kuppam',
+        company: 'Digital Kuppam',
+        role: 'Project Intern',
+        type: 'Apprenticeship',
+        dates: 'Feb 2024 – Nov 2024',
+        duration: '10 mos',
+        location: 'Kuppam, Andhra Pradesh, India · On-site',
+        accent: 'emerald',
+        focus: 'Web application development across responsive frontend UIs and backend web services using HTML5, CSS, Bootstrap, JavaScript, PHP, and Laravel.',
+        skills: ['HTML5', 'Cascading Style Sheets (CSS)', 'Bootstrap (Framework)', 'JavaScript', 'PHP', 'Laravel'],
+      },
+    ];
+
+    const SKILLS = [
+      { name: 'Java', category: 'Backend & Microservices', context: 'Infosys · Core Backend' },
+      { name: 'Spring Boot', category: 'Backend & Microservices', context: 'Infosys · Microservices' },
+      { name: 'Spring Data', category: 'Backend & Microservices', context: 'Infosys · Persistence' },
+      { name: 'JPA', category: 'Backend & Microservices', context: 'Infosys · ORM' },
+      { name: 'Microservices', category: 'Backend & Microservices', context: 'Infosys · Architecture' },
+      { name: 'Node.js', category: 'Backend & Microservices', context: 'MERN & REST APIs' },
+      { name: 'PHP', category: 'Backend & Microservices', context: 'Digital Kuppam' },
+      { name: 'Laravel', category: 'Backend & Microservices', context: 'Digital Kuppam' },
+      { name: 'Generative AI', category: 'AI & GenAI', context: 'Infosys · Anthropic & Google Certified' },
+      { name: 'LangChain', category: 'AI & GenAI', context: 'Infosys · LLM Orchestration' },
+      { name: 'Large Language Models (LLM)', category: 'AI & GenAI', context: 'Infosys · Applied GenAI' },
+      { name: 'Deep Learning', category: 'AI & GenAI', context: 'Infosys & CNN Research' },
+      { name: 'React.js', category: 'Frontend', context: 'Infosys · Modern UI' },
+      { name: 'TypeScript', category: 'Frontend', context: 'Infosys · Typed Frontend' },
+      { name: 'JavaScript', category: 'Frontend', context: 'Full-Stack Web' },
+      { name: 'HTML5', category: 'Frontend', context: 'Digital Kuppam · Semantic Web' },
+      { name: 'Cascading Style Sheets (CSS)', category: 'Frontend', context: 'Digital Kuppam · Responsive Styling' },
+      { name: 'Bootstrap (Framework)', category: 'Frontend', context: 'Digital Kuppam · UI Components' },
+      { name: 'Amazon Web Services (AWS)', category: 'Cloud & Databases', context: 'Infosys · AWS Academy Graduate' },
+      { name: 'Google Cloud Platform (GCP)', category: 'Cloud & Databases', context: 'Infosys · Cloud Services' },
+      { name: 'MySQL', category: 'Cloud & Databases', context: 'Infosys · Relational DB' },
+      { name: 'PL/SQL', category: 'Cloud & Databases', context: 'Infosys · Database Procedures' },
+      { name: 'MongoDB', category: 'Cloud & Databases', context: 'NoSQL · MERN Projects' },
+      { name: 'Computer Science & Engineering', category: 'Core CS', context: 'B.Tech Foundation' },
+      { name: 'DSA & Problem Solving', category: 'Core CS', context: 'LinkedIn Headline Focus' },
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'restaurant-mern',
+        title: 'Restaurant Management Application',
+        category: 'Full-Stack',
+        period: 'Aug 2023 – Feb 2024',
+        summary: 'Full-stack MERN platform allowing restaurant owners to register, authenticate securely with JWT, and dynamically manage restaurant menus with live frontend updates.',
+        highlights: [
+          'Built RESTful APIs with Node.js, Express.js, and MongoDB to sync newly added menu items directly to the React frontend.',
+          'Implemented JWT-based authentication for secure owner sign-in and structured relational references across collections.',
+          'Optimized frontend API fetching for responsive menu rendering.',
+        ],
+        tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
+        repo: 'https://github.com/Vamsikr2002/Resturnatapplication',
+      },
+      {
+        id: 'cervical-cancer-cnn',
+        title: 'Cervical Cancer Prediction using CNN',
+        category: 'AI / ML',
+        period: 'Dec 2023 – May 2024',
+        summary: 'Deep learning diagnostic project using Convolutional Neural Networks (CNN) to identify early-stage cervical cancer cells with improved generalization.',
+        highlights: [
+          'Designed a CNN classification pipeline tailored for cost-effective early-stage cell screening.',
+          'Outperformed baseline VGG architectures in accuracy and maintained stronger generalization on unseen test data.',
+          'Built and evaluated end-to-end preprocessing and inference workflows in Python.',
+        ],
+        tech: ['Python', 'Deep Learning', 'CNN', 'Computer Vision'],
+        repo: '',
+      },
+      {
+        id: 'event-handling',
+        title: 'Event Handling & Weather Tracker',
+        category: 'Full-Stack',
+        period: '2024',
+        summary: 'Backend-driven event discovery service storing upcoming events in MongoDB and enriching each event with distance calculations and event-day weather forecasts.',
+        highlights: [
+          'Engineered fast Node.js endpoints to store and query upcoming events from the current date.',
+          'Calculated distance from the user location to the event venue alongside event-day weather conditions.',
+          'Structured MongoDB collections for low-latency event retrieval.',
+        ],
+        tech: ['Node.js', 'MongoDB', 'REST APIs', 'Geolocation'],
+        repo: '',
+      },
+      {
+        id: 'coach-caps',
+        title: 'Coach Caps E-Commerce Storefront',
+        category: 'Web',
+        period: 'Nov 2022 – Mar 2023',
+        summary: 'Responsive e-commerce web application built and deployed to Azure Cloud during the Microsoft Future Ready Talent internship.',
+        highlights: [
+          'Created a responsive product catalog and interactive shopping cart experience for online cap sales.',
+          'Deployed and hosted the storefront using Microsoft Azure Cloud services.',
+          'Styled with Bootstrap and vanilla JavaScript for cross-device compatibility.',
+        ],
+        tech: ['HTML5', 'CSS', 'JavaScript', 'Bootstrap', 'Azure Cloud'],
+        repo: '',
+      },
+    ];
+
+    const CERTIFICATIONS = [
+      {
+        id: 'claude-architect',
+        title: 'Claude Certified Architect - Foundations',
+        issuer: 'Anthropic',
+        issued: 'Oct 2026',
+        expires: 'Oct 2027',
+        category: 'AI & GenAI',
+        badge: 'Active',
+      },
+      {
+        id: 'google-genai',
+        title: 'Generative AI Leader Certification',
+        issuer: 'Google',
+        issued: 'Oct 2025',
+        expires: 'Oct 2028',
+        category: 'AI & GenAI',
+        badge: 'Active',
+      },
+      {
+        id: 'azure-fundamentals',
+        title: 'Microsoft Certified: Azure Fundamentals',
+        issuer: 'Microsoft',
+        issued: 'Dec 2022',
+        expires: null,
+        category: 'Cloud',
+        badge: 'Credential',
+      },
+      {
+        id: 'aws-ml',
+        title: 'AWS Academy Graduate - Machine Learning Foundations',
+        issuer: 'Amazon Web Services (AWS)',
+        issued: 'Nov 2022',
+        expires: null,
+        category: 'AI & GenAI',
+        badge: 'Graduate',
+      },
+      {
+        id: 'aws-cloud',
+        title: 'AWS Academy Graduate - Cloud Foundations',
+        issuer: 'Amazon Web Services (AWS)',
+        issued: 'Oct 2022',
+        expires: null,
+        category: 'Cloud',
+        badge: 'Graduate',
+      },
+    ];
+
+    const state = {
+      experienceFilter: 'All',
+      skillCategory: 'All',
+      skillQuery: '',
+      projectFilter: 'All',
+      certFilter: 'All',
+    };
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function copyText(text, successMessage) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMessage);
+        }).catch(() => {
+          fallbackCopy(text, successMessage);
+        });
+      } else {
+        fallbackCopy(text, successMessage);
+      }
+    }
+
+    function fallbackCopy(text, successMessage) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function pillClass(active) {
+      return active
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-600 text-white shadow-sm transition-colors'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition-colors';
+    }
+
+    function renderExperience() {
+      const companies = ['All', 'Infosys', 'Digital Kuppam'];
+      const filterContainer = document.getElementById('experience-filters');
+      filterContainer.innerHTML = companies.map((company) => (
+        `<button type="button" data-exp-filter="${company}" class="${pillClass(state.experienceFilter === company)}">${company}</button>`
+      )).join('');
+
+      filterContainer.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.experienceFilter = btn.dataset.expFilter;
+          renderExperience();
+        });
+      });
+
+      const items = state.experienceFilter === 'All'
+        ? EXPERIENCE
+        : EXPERIENCE.filter((item) => item.company === state.experienceFilter);
+
+      const listEl = document.getElementById('experience-list');
+      listEl.innerHTML = items.map((item) => {
+        const dotColor = item.accent === 'sky'
+          ? 'bg-sky-500'
+          : item.accent === 'indigo'
+            ? 'bg-indigo-500'
+            : 'bg-emerald-500';
+        const skillTags = item.skills.map((skill) => (
+          `<button type="button" data-jump-skill="${skill}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/15 hover:text-sky-700 dark:hover:text-sky-300 border border-slate-200/70 dark:border-slate-700/60 transition-colors">${skill}</button>`
+        )).join('');
+
+        return `
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="flex items-start gap-3.5">
+                <span class="mt-1.5 w-3 h-3 rounded-full ${dotColor} ring-4 ring-slate-100 dark:ring-slate-800 shrink-0"></span>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">${item.role}</h3>
+                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.type}</span>
+                  </div>
+                  <div class="text-sm font-semibold text-sky-600 dark:text-sky-400 mt-0.5">${item.company}</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.location}</div>
+                </div>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <div class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200">${item.dates}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.duration}</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">${item.focus}</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">LinkedIn Associated Skills (${item.skills.length})</div>
+              <div class="flex flex-wrap gap-1.5">${skillTags}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-jump-skill]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const skillName = btn.dataset.jumpSkill;
+          state.skillCategory = 'All';
+          state.skillQuery = skillName;
+          const searchInput = document.getElementById('skill-search');
+          searchInput.value = skillName;
+          document.getElementById('clear-skill-search').classList.remove('hidden');
+          renderSkills();
+          document.getElementById('skills').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderSkills() {
+      const categories = ['All', 'Backend & Microservices', 'AI & GenAI', 'Frontend', 'Cloud & Databases', 'Core CS'];
+      const tabsEl = document.getElementById('skill-category-tabs');
+      tabsEl.innerHTML = categories.map((cat) => {
+        const count = cat === 'All' ? SKILLS.length : SKILLS.filter((s) => s.category === cat).length;
+        return `<button type="button" role="tab" aria-selected="${state.skillCategory === cat}" data-skill-cat="${cat}" class="${pillClass(state.skillCategory === cat)}">${cat} (${count})</button>`;
+      }).join('');
+
+      tabsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.skillCategory = btn.dataset.skillCat;
+          renderSkills();
+        });
+      });
+
+      const q = state.skillQuery.trim().toLowerCase();
+      const filtered = SKILLS.filter((skill) => {
+        const matchCat = state.skillCategory === 'All' || skill.category === state.skillCategory;
+        const matchQuery = !q || skill.name.toLowerCase().includes(q) || skill.category.toLowerCase().includes(q) || skill.context.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('skills-count').textContent = `Showing ${filtered.length} of ${SKILLS.length} skills`;
+
+      const gridEl = document.getElementById('skills-grid');
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+            <p class="text-sm text-slate-600 dark:text-slate-300">No skills matched "${state.skillQuery}".</p>
+            <button id="reset-skill-filter" type="button" class="mt-3 px-4 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white hover:bg-sky-500">Reset Filters</button>
+          </div>
+        `;
+        document.getElementById('reset-skill-filter').addEventListener('click', () => {
+          state.skillCategory = 'All';
+          state.skillQuery = '';
+          document.getElementById('skill-search').value = '';
+          document.getElementById('clear-skill-search').classList.add('hidden');
+          renderSkills();
+        });
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((skill) => `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-start justify-between gap-3 hover:border-sky-500/40 transition-colors">
+          <div>
+            <div class="font-semibold text-sm text-slate-900 dark:text-white">${skill.name}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">${skill.context}</div>
+          </div>
+          <span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${skill.category.split(' ')[0]}</span>
+        </div>
+      `).join('');
+    }
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find((p) => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modal-category').textContent = project.category;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-period').textContent = project.period;
+      document.getElementById('modal-summary').textContent = project.summary;
+      document.getElementById('modal-highlights').innerHTML = project.highlights.map((h) => (
+        `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span><span>${h}</span></li>`
+      )).join('');
+      document.getElementById('modal-tech').innerHTML = project.tech.map((t) => (
+        `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">${t}</span>`
+      )).join('');
+
+      const repoLink = document.getElementById('modal-repo-link');
+      if (project.repo) {
+        repoLink.href = project.repo;
+        repoLink.classList.remove('hidden');
+      } else {
+        repoLink.classList.add('hidden');
+      }
+
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderProjects() {
+      const categories = ['All', 'Full-Stack', 'AI / ML', 'Web'];
+      const filterEl = document.getElementById('project-filters');
+      filterEl.innerHTML = categories.map((cat) => (
+        `<button type="button" data-proj-filter="${cat}" class="${pillClass(state.projectFilter === cat)}">${cat}</button>`
+      )).join('');
+
+      filterEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.projectFilter = btn.dataset.projFilter;
+          renderProjects();
+        });
+      });
+
+      const items = state.projectFilter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === state.projectFilter);
+
+      const gridEl = document.getElementById('projects-grid');
+      gridEl.innerHTML = items.map((p) => `
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-col justify-between gap-5 hover:border-sky-500/40 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300">${p.category}</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${p.period}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">${p.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.summary}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${p.tech.map((t) => `<span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+            <button type="button" data-open-project="${p.id}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+              <span>View Details</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"><i data-lucide="github" class="w-3.5 h-3.5"></i><span>Source</span></a>` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      gridEl.querySelectorAll('[data-open-project]').forEach((btn) => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCertifications() {
+      const categories = ['All', 'AI & GenAI', 'Cloud'];
+      const filterEl = document.getElementById('cert-filters');
+      filterEl.innerHTML = categories.map((cat) => {
+        const count = cat === 'All' ? CERTIFICATIONS.length : CERTIFICATIONS.filter((c) => c.category === cat).length;
+        return `<button type="button" data-cert-filter="${cat}" class="${pillClass(state.certFilter === cat)}">${cat} (${count})</button>`;
+      }).join('');
+
+      filterEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.certFilter = btn.dataset.certFilter;
+          renderCertifications();
+        });
+      });
+
+      const items = state.certFilter === 'All'
+        ? CERTIFICATIONS
+        : CERTIFICATIONS.filter((c) => c.category === state.certFilter);
+
+      const gridEl = document.getElementById('certifications-grid');
+      gridEl.innerHTML = items.map((c) => `
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-9 h-9 rounded-lg ${c.category === 'AI & GenAI' ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'bg-sky-500/10 text-sky-600 dark:text-sky-400'} flex items-center justify-center">
+                <i data-lucide="${c.category === 'AI & GenAI' ? 'sparkles' : 'cloud'}" class="w-4 h-4"></i>
+              </span>
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-medium">${c.badge}</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${c.title}</h3>
+              <p class="text-xs font-medium text-sky-600 dark:text-sky-400 mt-1">${c.issuer}</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
+            <span>Issued ${c.issued}</span>
+            ${c.expires ? `<span>Expires ${c.expires}</span>` : `<span>No Expiration</span>`}
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem('vamsi-portfolio-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('vamsi-portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        showToast(isDark ? 'Switched to dark theme' : 'Switched to light theme');
+      });
+    }
+
+    function initControls() {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('print-btn').addEventListener('click', () => window.print());
+      document.getElementById('hero-copy-email').addEventListener('click', () => copyText(EMAIL, `Copied ${EMAIL}`));
+      document.getElementById('contact-copy-email').addEventListener('click', () => copyText(EMAIL, `Copied ${EMAIL}`));
+
+      const skillSearch = document.getElementById('skill-search');
+      const clearSearchBtn = document.getElementById('clear-skill-search');
+      skillSearch.addEventListener('input', (e) => {
+        state.skillQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.skillQuery);
+        renderSkills();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.skillQuery = '';
+        skillSearch.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderSkills();
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('modal-done-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const topic = document.getElementById('sender-topic').value;
+        const message = document.getElementById('sender-message').value.trim();
+        if (!name || !message) {
+          showToast('Please enter your name and message.');
+          return;
+        }
+        const subject = encodeURIComponent(`${topic} — from ${name}`);
+        const body = encodeURIComponent(`${message}\n\nBest regards,\n${name}`);
+        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+        showToast('Opened email draft in your mail app.');
+      });
+
+      document.getElementById('copy-draft-btn').addEventListener('click', () => {
+        const name = document.getElementById('sender-name').value.trim() || '[Your Name]';
+        const topic = document.getElementById('sender-topic').value;
+        const message = document.getElementById('sender-message').value.trim() || 'Hi Vamsi, I saw your portfolio and would love to connect.';
+        const fullDraft = `To: ${EMAIL}\nSubject: ${topic} — from ${name}\n\n${message}\n\nBest regards,\n${name}`;
+        copyText(fullDraft, 'Copied email draft to clipboard.');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initControls();
+      renderExperience();
+      renderSkills();
+      renderProjects();
+      renderCertifications();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
